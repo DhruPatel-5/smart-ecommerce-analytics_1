@@ -1,99 +1,49 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
 import streamlit as st
-from streamlit_option_menu import option_menu
+
+ROOT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = ROOT_DIR.parent
+if str(PROJECT_DIR) not in sys.path:
+    sys.path.insert(0, str(PROJECT_DIR))
+
+from dashboard.components.layout import render_sidebar, render_topbar
+from dashboard.pages.ai_insights import render_ai_insights
+from dashboard.pages.customer_intelligence import render_customer_intelligence
+from dashboard.pages.executive_overview import render_executive_overview
+from dashboard.pages.forecasting import render_forecasting
+from dashboard.pages.operations_analytics import render_operations_analytics
+from dashboard.pages.sales_intelligence import render_sales_intelligence
+from dashboard.utils.ui import inject_global_css
+
 
 st.set_page_config(
     page_title="AI E-Commerce Intelligence Platform",
-    layout="wide"
+    page_icon="dashboard/assets/app-icon.svg",
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
-# LOAD CSS
-with open("dashboard/styles/main.css") as f:
-    st.markdown(
-        f"<style>{f.read()}</style>",
-        unsafe_allow_html=True
-    )
+inject_global_css(ROOT_DIR / "styles" / "main.css")
 
-# SIDEBAR
-with st.sidebar:
+PAGES = {
+    "Executive Overview": render_executive_overview,
+    "Sales Intelligence": render_sales_intelligence,
+    "Customer Intelligence": render_customer_intelligence,
+    "Forecasting": render_forecasting,
+    "AI Insights": render_ai_insights,
+    "Operations Analytics": render_operations_analytics,
+}
 
-    selected = option_menu(
-        menu_title="Analytics Platform",
-        options=[
-            "Overview",
-            "Sales Intelligence",
-            "Customer Intelligence",
-            "Forecasting",
-            "AI Insights"
-        ],
-        icons=[
-            "speedometer2",
-            "graph-up",
-            "people",
-            "bar-chart",
-            "robot"
-        ],
-        default_index=0
-    )
 
-st.title("🚀 AI-Powered E-Commerce Intelligence Platform")
+def main() -> None:
+    selected_page = render_sidebar(list(PAGES.keys()))
+    render_topbar(selected_page)
+    PAGES[selected_page]()
 
-st.markdown("---")
 
-# KPI CARDS
-col1, col2, col3, col4 = st.columns(4)
-
-with col1:
-    st.markdown(
-        '''
-        <div class="glass-card">
-            <h3>Total Revenue</h3>
-            <h1>R$ 16.4M</h1>
-            <p>↑ 12.4%</p>
-        </div>
-        ''',
-        unsafe_allow_html=True
-    )
-
-with col2:
-    st.markdown(
-        '''
-        <div class="glass-card">
-            <h3>Total Orders</h3>
-            <h1>99K</h1>
-            <p>↑ 8.1%</p>
-        </div>
-        ''',
-        unsafe_allow_html=True
-    )
-
-with col3:
-    st.markdown(
-        '''
-        <div class="glass-card">
-            <h3>Customers</h3>
-            <h1>96K</h1>
-            <p>↑ 5.8%</p>
-        </div>
-        ''',
-        unsafe_allow_html=True
-    )
-
-with col4:
-    st.markdown(
-        '''
-        <div class="glass-card">
-            <h3>Avg Delivery</h3>
-            <h1>12 Days</h1>
-            <p>↓ 2.3%</p>
-        </div>
-        ''',
-        unsafe_allow_html=True
-<<<<<<< ours
-<<<<<<< ours
-    )
-=======
-    )
->>>>>>> theirs
-=======
-    )
->>>>>>> theirs
+if __name__ == "__main__":
+    main()
