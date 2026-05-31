@@ -4,21 +4,21 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-COLORWAY = ["#38bdf8", "#a78bfa", "#34d399", "#f59e0b", "#fb7185", "#22d3ee"]
+COLORWAY = ["#4F8CFF", "#6D5DF6", "#80B155", "#8FB8FF", "#A78BFA", "#498428"]
 
 
 def apply_enterprise_theme(fig: go.Figure) -> go.Figure:
     fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(4,10,24,0.35)",
-        font={"family": "Inter, Segoe UI, sans-serif", "color": "#dbeafe"},
+        plot_bgcolor="rgba(8,17,6,0.18)",
+        font={"family": "Inter, SF Pro Display, Segoe UI, sans-serif", "color": "#E5EDF8"},
         colorway=COLORWAY,
         margin={"l": 20, "r": 20, "t": 28, "b": 24},
         legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
-        hoverlabel={"bgcolor": "#0f172a", "font_size": 13, "bordercolor": "rgba(148,163,184,.3)"},
-        xaxis={"gridcolor": "rgba(148,163,184,.12)", "zerolinecolor": "rgba(148,163,184,.18)"},
-        yaxis={"gridcolor": "rgba(148,163,184,.12)", "zerolinecolor": "rgba(148,163,184,.18)"},
+        hoverlabel={"bgcolor": "#0B1220", "font_size": 13, "bordercolor": "rgba(255,255,255,.22)"},
+        xaxis={"gridcolor": "rgba(255,255,255,.09)", "zerolinecolor": "rgba(255,255,255,.14)"},
+        yaxis={"gridcolor": "rgba(255,255,255,.09)", "zerolinecolor": "rgba(255,255,255,.14)"},
     )
     return fig
 
@@ -31,9 +31,9 @@ def revenue_trend_chart(monthly: pd.DataFrame) -> go.Figure:
             y=monthly["revenue"],
             mode="lines+markers",
             name="Revenue",
-            line={"width": 4, "color": "#38bdf8", "shape": "spline"},
+            line={"width": 4, "color": "#4F8CFF", "shape": "spline"},
             fill="tozeroy",
-            fillcolor="rgba(56,189,248,.16)",
+            fillcolor="rgba(79,140,255,.16)",
         )
     )
     fig.add_trace(
@@ -42,7 +42,7 @@ def revenue_trend_chart(monthly: pd.DataFrame) -> go.Figure:
             y=monthly["orders"],
             name="Orders",
             yaxis="y2",
-            marker={"color": "rgba(167,139,250,.38)", "line": {"width": 0}},
+            marker={"color": "rgba(109,93,246,.42)", "line": {"width": 0}},
         )
     )
     fig.update_layout(
@@ -60,7 +60,7 @@ def category_bar_chart(category: pd.DataFrame) -> go.Figure:
         y="product_category_name",
         orientation="h",
         color="revenue",
-        color_continuous_scale=["#1e293b", "#38bdf8", "#a78bfa"],
+        color_continuous_scale=["#0B1220", "#4F8CFF", "#80B155"],
     )
     fig.update_traces(marker_line_width=0, hovertemplate="%{y}<br>Revenue: R$ %{x:,.0f}<extra></extra>")
     fig.update_layout(coloraxis_showscale=False, xaxis_title=None, yaxis_title=None)
@@ -92,7 +92,7 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame, target: str) -
             y=actual["y"],
             mode="lines+markers",
             name="Actual",
-            line={"color": "#38bdf8", "width": 3, "shape": "spline"},
+            line={"color": "#4F8CFF", "width": 3, "shape": "spline"},
         )
     )
     if not forecast.empty:
@@ -113,7 +113,7 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame, target: str) -
                 y=future["yhat_lower"],
                 mode="lines",
                 fill="tonexty",
-                fillcolor="rgba(167,139,250,.18)",
+                fillcolor="rgba(109,93,246,.18)",
                 line={"width": 0},
                 name="Confidence interval",
                 hoverinfo="skip",
@@ -125,7 +125,7 @@ def forecast_chart(history: pd.DataFrame, forecast: pd.DataFrame, target: str) -
                 y=future["yhat"],
                 mode="lines",
                 name="Forecast",
-                line={"color": "#a78bfa", "width": 4, "dash": "dot", "shape": "spline"},
+                line={"color": "#6D5DF6", "width": 4, "dash": "dot", "shape": "spline"},
             )
         )
     fig.update_layout(yaxis_title=target.replace("_", " ").title(), xaxis_title=None)
@@ -154,7 +154,7 @@ def anomaly_chart(anomalies: pd.DataFrame) -> go.Figure:
             y=anomalies["revenue"],
             mode="lines",
             name="Daily revenue",
-            line={"color": "#38bdf8", "width": 2, "shape": "spline"},
+            line={"color": "#4F8CFF", "width": 2, "shape": "spline"},
         )
     )
     flagged = anomalies[anomalies["is_anomaly"]]
@@ -164,7 +164,7 @@ def anomaly_chart(anomalies: pd.DataFrame) -> go.Figure:
             y=flagged["revenue"],
             mode="markers",
             name="Anomaly",
-            marker={"color": "#fb7185", "size": 11, "symbol": "diamond", "line": {"color": "white", "width": 1}},
+            marker={"color": "#80B155", "size": 11, "symbol": "diamond", "line": {"color": "white", "width": 1}},
         )
     )
     fig.update_layout(yaxis_title="Revenue", xaxis_title=None)
@@ -179,10 +179,10 @@ def sales_revenue_area_chart(monthly: pd.DataFrame) -> go.Figure:
             y=monthly["revenue"],
             mode="lines+markers",
             name="Revenue",
-            line={"color": "#38bdf8", "width": 4, "shape": "spline"},
-            marker={"size": 8, "color": "#a78bfa", "line": {"color": "white", "width": 1}},
+            line={"color": "#4F8CFF", "width": 4, "shape": "spline"},
+            marker={"size": 8, "color": "#8FB8FF", "line": {"color": "white", "width": 1}},
             fill="tozeroy",
-            fillcolor="rgba(56,189,248,.18)",
+            fillcolor="rgba(79,140,255,.18)",
             hovertemplate="%{x|%b %Y}<br>Revenue: R$ %{y:,.0f}<extra></extra>",
         )
     )
@@ -192,7 +192,7 @@ def sales_revenue_area_chart(monthly: pd.DataFrame) -> go.Figure:
             y=monthly["revenue"].rolling(3, min_periods=1).mean(),
             mode="lines",
             name="3-month trend",
-            line={"color": "#34d399", "width": 2, "dash": "dot", "shape": "spline"},
+            line={"color": "#80B155", "width": 2, "dash": "dot", "shape": "spline"},
             hovertemplate="%{x|%b %Y}<br>Trend: R$ %{y:,.0f}<extra></extra>",
         )
     )
@@ -207,7 +207,7 @@ def daily_orders_chart(daily: pd.DataFrame) -> go.Figure:
             x=daily["date"],
             y=daily["orders"],
             name="Daily orders",
-            marker={"color": "rgba(167,139,250,.42)", "line": {"width": 0}},
+            marker={"color": "rgba(109,93,246,.45)", "line": {"width": 0}},
             hovertemplate="%{x|%d %b %Y}<br>Orders: %{y:,.0f}<extra></extra>",
         )
     )
@@ -217,7 +217,7 @@ def daily_orders_chart(daily: pd.DataFrame) -> go.Figure:
             y=daily["rolling_orders"],
             mode="lines",
             name="7-day average",
-            line={"color": "#38bdf8", "width": 3, "shape": "spline"},
+            line={"color": "#4F8CFF", "width": 3, "shape": "spline"},
             hovertemplate="%{x|%d %b %Y}<br>7-day avg: %{y:,.1f}<extra></extra>",
         )
     )
@@ -236,7 +236,7 @@ def category_performance_chart(category: pd.DataFrame) -> go.Figure:
             name="Revenue",
             marker={
                 "color": ordered["revenue"],
-                "colorscale": [[0, "#1e293b"], [0.55, "#38bdf8"], [1, "#a78bfa"]],
+                "colorscale": [[0, "#0B1220"], [0.55, "#4F8CFF"], [1, "#80B155"]],
                 "line": {"width": 0},
             },
             customdata=ordered[["orders", "share"]],
@@ -253,7 +253,7 @@ def revenue_heatmap_chart(heatmap: pd.DataFrame) -> go.Figure:
             z=heatmap.values,
             x=[f"{int(hour):02d}:00" for hour in heatmap.columns],
             y=heatmap.index,
-            colorscale=[[0, "#0f172a"], [0.45, "#0ea5e9"], [1, "#a78bfa"]],
+            colorscale=[[0, "#0B1220"], [0.45, "#172554"], [0.72, "#4F8CFF"], [1, "#80B155"]],
             hovertemplate="%{y} %{x}<br>Revenue: R$ %{z:,.0f}<extra></extra>",
             colorbar={"title": "Revenue", "thickness": 12},
         )
@@ -269,7 +269,7 @@ def order_status_stacked_chart(status: pd.DataFrame) -> go.Figure:
             x=status["order_status"],
             y=status["orders"],
             name="Orders",
-            marker={"color": "#38bdf8"},
+            marker={"color": "#4F8CFF"},
             hovertemplate="%{x}<br>Orders: %{y:,.0f}<extra></extra>",
         )
     )
@@ -279,7 +279,7 @@ def order_status_stacked_chart(status: pd.DataFrame) -> go.Figure:
             y=status["revenue"],
             name="Revenue",
             yaxis="y2",
-            marker={"color": "rgba(167,139,250,.55)"},
+            marker={"color": "rgba(109,93,246,.58)"},
             hovertemplate="%{x}<br>Revenue: R$ %{y:,.0f}<extra></extra>",
         )
     )
@@ -316,7 +316,7 @@ def revenue_anomaly_indicator_chart(anomalies: pd.DataFrame) -> go.Figure:
             y=anomalies["revenue"],
             mode="lines",
             name="Revenue",
-            line={"color": "#38bdf8", "width": 2, "shape": "spline"},
+            line={"color": "#4F8CFF", "width": 2, "shape": "spline"},
             hovertemplate="%{x|%d %b %Y}<br>Revenue: R$ %{y:,.0f}<extra></extra>",
         )
     )
@@ -327,7 +327,7 @@ def revenue_anomaly_indicator_chart(anomalies: pd.DataFrame) -> go.Figure:
             y=flagged["revenue"],
             mode="markers",
             name="Revenue anomaly",
-            marker={"size": 12, "color": "#fb7185", "symbol": "diamond", "line": {"color": "white", "width": 1}},
+            marker={"size": 12, "color": "#80B155", "symbol": "diamond", "line": {"color": "white", "width": 1}},
             customdata=flagged[["anomaly_direction", "anomaly_score"]],
             hovertemplate="%{x|%d %b %Y}<br>%{customdata[0]}<br>Revenue: R$ %{y:,.0f}<br>Score: %{customdata[1]:.1f}<extra></extra>",
         )

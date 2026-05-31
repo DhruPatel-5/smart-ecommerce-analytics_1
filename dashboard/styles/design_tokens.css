@@ -1,0 +1,44 @@
+:root {
+    --bg-0: #0B1220;
+    --bg-1: #111827;
+    --bg-2: #172554;
+
+    --glow-blue: #4F8CFF;
+    --glow-purple: #6D5DF6;
+    --glow-green: #80B155;
+    --accent-green: #80B155;
+    --accent-forest: #498428;
+
+    --success: #80B155;
+    --success-deep: #498428;
+    --revenue: #4F8CFF;
+    --forecast: #6D5DF6;
+
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-bg-strong: rgba(255, 255, 255, 0.12);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-strong: rgba(255, 255, 255, 0.28);
+    --glass-highlight: rgba(255, 255, 255, 0.22);
+
+    --text-strong: #F8FAFC;
+    --text-main: #E5EDF8;
+    --text-muted: #A8B3C7;
+    --text-faint: #76839A;
+
+    --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.37);
+    --shadow-float: 0 24px 80px rgba(0, 0, 0, 0.42);
+    --shadow-depth: 0 42px 120px rgba(0, 0, 0, 0.55);
+    --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+    --gradient-bg: radial-gradient(circle at 50% -10%, rgba(79, 140, 255, 0.22), transparent 34%),
+        linear-gradient(135deg, #0B1220 0%, #111827 48%, #172554 100%);
+    --gradient-border: linear-gradient(135deg, rgba(255, 255, 255, .42), rgba(79, 140, 255, .2), rgba(128, 177, 85, .22));
+    --gradient-revenue: linear-gradient(135deg, #4F8CFF, #6AA6FF);
+    --gradient-forecast: linear-gradient(135deg, #6D5DF6, #A78BFA);
+    --gradient-success: linear-gradient(135deg, #80B155, #498428);
+
+    --radius-xl: 30px;
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    --radius-sm: 14px;
+}

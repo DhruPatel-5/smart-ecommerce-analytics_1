@@ -1,10 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
   <defs>
-    <linearGradient id="g" x1="10" x2="86" y1="12" y2="84" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38bdf8"/>
-      <stop offset="1" stop-color="#a78bfa"/>
+    <linearGradient id="brand" x1="12" x2="84" y1="10" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF3D7"/>
+      <stop offset=".48" stop-color="#C9DC6C"/>
+      <stop offset="1" stop-color="#80B155"/>
     </linearGradient>
+    <linearGradient id="depth" x1="18" x2="78" y1="78" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#356A29"/>
+      <stop offset="1" stop-color="#498428"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect width="96" height="96" rx="24" fill="#060914"/>
-  <path fill="url(#g)" d="M22 64 38 28h12l24 36H61l-5-8H37l-4 8H22Zm20-19h9l-5-9-4 9Z"/>
+  <rect width="96" height="96" rx="26" fill="#060904"/>
+  <path d="M18 62 37 24h13l28 48H63l-6-10H37l-5 10H18Z" fill="url(#depth)" opacity=".72"/>
+  <path d="M21 58 40 20h13l28 48H66l-6-10H40l-5 10H21Zm24-12h9l-5-10-4 10Z" fill="url(#brand)" filter="url(#glow)"/>
 </svg>

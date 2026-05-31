@@ -6,8 +6,16 @@ import streamlit as st
 
 
 def inject_global_css(css_path: Path) -> None:
-    if css_path.exists():
-        st.markdown(f"<style>{css_path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+    css_files = [
+        css_path.parent / "design_tokens.css",
+        css_path.parent / "layout.css",
+        css_path.parent / "glassmorphism.css",
+        css_path.parent / "animations.css",
+        css_path,
+    ]
+    css = "\n".join(path.read_text(encoding="utf-8") for path in css_files if path.exists())
+    if css:
+        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
 def render_page_stub(title: str, body: str) -> None:

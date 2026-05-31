@@ -1,0 +1,102 @@
+@keyframes orbFloatOne {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(-28px, 32px, 0) scale(1.08);
+    }
+}
+
+@keyframes orbFloatTwo {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(32px, -24px, 0) scale(1.06);
+    }
+}
+
+@keyframes orbFloatThree {
+    from {
+        transform: translate(-50%, -50%) translate3d(-12px, 10px, 0) scale(1);
+    }
+    to {
+        transform: translate(-50%, -50%) translate3d(22px, -18px, 0) scale(1.1);
+    }
+}
+
+@keyframes fadeLift {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.985);
+        filter: blur(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes glowPulse {
+    from {
+        box-shadow: var(--shadow-glass), var(--shadow-float), var(--shadow-inner);
+    }
+    to {
+        box-shadow: var(--shadow-glass), var(--shadow-float), 0 0 46px rgba(79,140,255,.13), var(--shadow-inner);
+    }
+}
+
+.hero-panel,
+.kpi-card,
+.insight-card,
+.mini-card,
+.trend-indicator,
+[data-testid="stPlotlyChart"],
+.metric-strip div,
+[data-testid="stDataFrame"] {
+    animation: fadeLift .58s cubic-bezier(.2, .85, .25, 1) both;
+}
+
+.hero-panel,
+[data-testid="stPlotlyChart"] {
+    animation-name: fadeLift, glowPulse;
+    animation-duration: .58s, 4.8s;
+    animation-timing-function: cubic-bezier(.2, .85, .25, 1), ease-in-out;
+    animation-iteration-count: 1, infinite;
+    animation-direction: normal, alternate;
+}
+
+.kpi-card:nth-of-type(2),
+.insight-card:nth-of-type(2),
+[data-testid="stPlotlyChart"]:nth-of-type(2) {
+    animation-delay: .04s;
+}
+
+.kpi-card:nth-of-type(3),
+.insight-card:nth-of-type(3),
+[data-testid="stPlotlyChart"]:nth-of-type(3) {
+    animation-delay: .08s;
+}
+
+[data-testid="stSidebar"] a,
+[data-testid="stSidebar"] li,
+[data-testid="stSidebar"] .nav-link {
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, filter .22s ease;
+}
+
+[data-testid="stSidebar"] li:hover,
+[data-testid="stSidebar"] a:hover {
+    transform: translateX(5px);
+    filter: drop-shadow(0 0 16px rgba(79,140,255,.2));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}

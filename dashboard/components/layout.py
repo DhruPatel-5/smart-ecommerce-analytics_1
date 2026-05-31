@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from datetime import datetime
+
 import streamlit as st
 from streamlit_option_menu import option_menu
 
@@ -34,19 +36,22 @@ def render_sidebar(pages: list[str]) -> str:
             icons=[PAGE_ICONS.get(page, "circle") for page in pages],
             default_index=0,
             styles={
-                "container": {"padding": "0", "background-color": "transparent"},
-                "icon": {"color": "#8ea4c8", "font-size": "17px"},
+                "container": {"padding": "0", "background": "transparent", "background-color": "transparent", "box-shadow": "none"},
+                "icon": {"color": "#A8BFFF", "font-size": "17px"},
                 "nav-link": {
-                    "color": "#aab7d4",
+                    "color": "#D8E2F2",
+                    "background": "transparent",
+                    "background-color": "transparent",
                     "font-size": "14px",
                     "font-weight": "600",
-                    "border-radius": "12px",
-                    "margin": "4px 0",
-                    "padding": "12px 14px",
+                    "border-radius": "16px",
+                    "margin": "5px 0",
+                    "padding": "13px 15px",
                 },
                 "nav-link-selected": {
-                    "background": "linear-gradient(135deg, rgba(56,189,248,.28), rgba(167,139,250,.24))",
-                    "color": "#ffffff",
+                    "background": "linear-gradient(135deg, rgba(79,140,255,.28), rgba(109,93,246,.22), rgba(128,177,85,.16))",
+                    "box-shadow": "0 0 30px rgba(79,140,255,.30), inset 0 1px 0 rgba(255,255,255,.24)",
+                    "color": "#FFFFFF",
                 },
             },
         )
@@ -63,15 +68,30 @@ def render_sidebar(pages: list[str]) -> str:
 
 
 def render_topbar(page_title: str) -> None:
+    last_refresh = datetime.now().strftime("%d %b %Y, %I:%M %p")
     st.markdown(
         f"""
-        <header class="topbar">
-            <div>
-                <p class="eyebrow">AI-powered e-commerce command center</p>
-                <h1>{page_title}</h1>
+        <section class="platform-hero">
+            <div class="platform-hero__content">
+                <div class="platform-hero__logo">CIQ</div>
+                <div>
+                    <p class="eyebrow">CommerceIQ</p>
+                    <h1>AI-Powered E-Commerce Intelligence Platform</h1>
+                    <p class="platform-hero__subtitle">
+                        Real-time Analytics • Forecasting • Customer Intelligence • Operations Monitoring
+                    </p>
+                </div>
             </div>
-            <div class="topbar__pill">Olist Brazil Dataset</div>
-        </header>
+            <aside class="platform-hero__badge">
+                <div>
+                    <span class="status-dot"></span>
+                    <strong>PostgreSQL Connected</strong>
+                </div>
+                <p>Dataset: Olist Brazil</p>
+                <p>Last Refresh: {last_refresh}</p>
+            </aside>
+        </section>
+        <div class="platform-hero__divider"></div>
         """,
         unsafe_allow_html=True,
     )
